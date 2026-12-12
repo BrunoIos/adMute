@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Player simulado · AdMute</title>
+  <style>
+    body { margin: 30px; background: #10171e; color: white; font: 16px system-ui; }
+    .stream-player { width: 640px; position: relative; background: #1b2d38; }
+    video { display: block; width: 640px; height: 360px; background: #234; }
+    .indicator { position: absolute; bottom: 20px; left: 24px; padding: 10px; background: #111; }
+    .indicator span { margin-right: 10px; }
+    iframe { width: 760px; height: 500px; }
+  </style>
+</head>
+<body>
+  <h1>Player simulado para testes</h1>
+  <div id="outside-label" hidden>Anúncio 1 de 2 · 00:30</div>
+  <main>
+    <section class="stream-player">
+      <div class="video-slot"><video id="main-video" playsinline></video></div>
+      <div class="indicator" id="ad-indicator" hidden><span id="ad-label">Anúncio</span><span id="counter">00:30</span></div>
+      <div class="subtitles" hidden>Anúncio 1 de 2 · 00:20</div>
+    </section>
+  </main>
+  <script>
+    window.fixtureReady = (async () => {
+      const canvas = document.createElement('canvas'); canvas.width = 640; canvas.height = 360;
+      const ctx = canvas.getContext('2d');
+      const paint = () => { ctx.fillStyle = '#234'; ctx.fillRect(0, 0, 640, 360); ctx.fillStyle = '#b4f5d4'; ctx.font = '22px sans-serif'; ctx.fillText('AdMute · player simulado', 30, 180); };
+      paint(); setInterval(paint, 100);
+      window.fixtureStream = canvas.captureStream(10);
+      const audio = new AudioContext(); await audio.resume();
+      const oscillator = audio.createOscillator(), gain = audio.createGain(), destination = audio.createMediaStreamDestination();
+      gain.gain.value = 0; oscillator.connect(gain); gain.connect(destination); oscillator.start();
+      window.fixtureStream.addTrack(destination.stream.getAudioTracks()[0]);
+      const video = document.querySelector('video'); video.volume = .37; video.srcObject = window.fixtureStream;
+      await video.play(); return true;
+    })();
+    window.showAd = () => { document.querySelector('#ad-indicator').hidden = false; };
+    window.hideAd = () => { document.querySelector('#ad-indicator').hidden = true; };
+  </script>
+</body>
+</html>

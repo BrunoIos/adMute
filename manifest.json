@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "AdMute para Paramount+",
+  "version": "1.1.0",
+  "description": "Silencia o vídeo durante anúncios no Paramount+ e restaura o áudio ao voltar o conteúdo. Não bloqueia anúncios.",
+  "minimum_chrome_version": "120",
+  "permissions": ["storage"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_title": "AdMute para Paramount+",
+    "default_popup": "popup/popup.html",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+  },
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "content_scripts": [{
+    "matches": ["https://*.paramountplus.com/*"],
+    "js": ["src/core.js", "src/detector.js", "src/cover.js", "src/playback.js", "src/content.js"],
+    "run_at": "document_start",
+    "all_frames": true,
+    "match_origin_as_fallback": true,
+    "world": "ISOLATED"
+  }],
+  "web_accessible_resources": [{
+    "resources": ["ad-break.png"],
+    "matches": ["https://*.paramountplus.com/*"],
+    "use_dynamic_url": true
+  }]
+}

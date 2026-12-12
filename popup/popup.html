@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>AdMute · Paramount+</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="../src/core.js" defer></script>
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <header class="brand">
+    <img src="../icons/icon48.png" width="36" height="36" alt="">
+    <div class="wordmark">AdMute<span>UM INTERVALO MAIS TRANQUILO</span></div>
+    <span class="platform">P+</span>
+  </header>
+
+  <main>
+    <div class="enable-row">
+      <label for="enabled"><span class="connection-dot"></span><span id="enabled-label">AdMute ativado</span></label>
+      <input id="enabled" class="switch" type="checkbox" role="switch" checked aria-label="Ativar AdMute" disabled>
+    </div>
+
+    <section class="status-card" id="status-card" data-state="waiting" aria-live="polite">
+      <div class="status-top"><span class="eyebrow">PARAMOUNT+</span><span id="status-tag" class="status-tag">CONECTANDO</span></div>
+      <div class="soundscape" aria-hidden="true">
+        <span style="--height: 16px"></span><span style="--height: 27px"></span><span style="--height: 44px"></span><span style="--height: 30px"></span>
+        <div class="sound-icon"><svg viewBox="0 0 32 32" fill="none"><path d="M6 12h5l6-5v18l-6-5H6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m23 12 7 8m0-8-7 8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+        <span style="--height: 30px"></span><span style="--height: 44px"></span><span style="--height: 27px"></span><span style="--height: 16px"></span>
+      </div>
+      <h1 id="status-title">Conectando ao player</h1>
+      <p id="status-description">Verificando a aba atual…</p>
+    </section>
+
+    <div class="metrics" aria-label="Nesta página">
+      <div><strong id="break-count">0</strong><span>intervalos detectados</span></div>
+      <div><strong id="muted-time">0s</strong><span>de áudio silenciado</span></div>
+    </div>
+
+    <button id="release" class="primary-button" disabled>Ouvir este intervalo <span aria-hidden="true">↗</span></button>
+    <p class="button-hint">O mute automático volta no próximo intervalo.</p>
+
+    <div class="setting-row">
+      <label for="observe"><strong>Somente observar</strong><span>Detecta anúncios sem mudar o áudio.</span></label>
+      <input id="observe" class="switch" type="checkbox" role="switch" aria-label="Somente observar" disabled>
+    </div>
+
+    <details id="playback-panel">
+      <summary>Pausa da live · UFC <span aria-hidden="true">+</span></summary>
+      <div class="details-content">
+        <div class="setting-row">
+          <label for="protect-pause"><strong>Retomar do ponto pausado</strong><span>Somente para transmissões ao vivo.</span></label>
+          <input id="protect-pause" class="switch" type="checkbox" role="switch" checked aria-label="Proteger pausa da live" disabled>
+        </div>
+        <p id="playback-status" class="signal" aria-live="polite">Abra uma transmissão ao vivo.</p>
+        <p class="field-help">Ponto salvo: <strong id="saved-time">—</strong> · Posição do player: <span id="playback-time">—</span></p>
+        <p class="field-help">Trecho disponível: <span id="seek-window">—</span></p>
+        <div class="secondary-actions"><button id="pause-live" class="secondary-button" disabled>Pausar e salvar</button><button id="resume-live" class="secondary-button" disabled>Continuar do ponto</button></div>
+        <button id="release-point" class="secondary-button" disabled>Liberar ponto salvo</button>
+        <p class="field-help">Combine o play com seus amigos. A retomada depende do trecho ainda disponível na live; não há sincronização automática entre computadores.</p>
+        <p id="playback-feedback" role="status"></p>
+      </div>
+    </details>
+
+    <details id="diagnostics">
+      <summary>Diagnóstico e ajustes <span aria-hidden="true">+</span></summary>
+      <div class="details-content">
+        <span class="field-label">SINAL DO PLAYER</span>
+        <p id="signal" class="signal">Nenhum indicador detectado.</p>
+        <label class="field-label" for="selector">INDICADOR PERSONALIZADO <span>OPCIONAL</span></label>
+        <input id="selector" type="text" maxlength="240" placeholder="Ex.: .seu-indicador-de-anuncio" spellcheck="false" autocomplete="off">
+        <p class="field-help">Se necessário, use o seletor CSS de um elemento que aparece somente durante o anúncio.</p>
+        <div class="secondary-actions"><button id="save-selector" class="secondary-button">Salvar ajuste</button><button id="copy" class="secondary-button">Copiar diagnóstico</button></div>
+        <textarea id="diagnostic-output" readonly hidden aria-label="Diagnóstico para copiar"></textarea>
+        <p id="feedback" role="status"></p>
+      </div>
+    </details>
+  </main>
+
+  <footer><span class="privacy-dot"></span>Processamento local <a href="../help.html" target="_blank" rel="noopener">Como usar <span aria-hidden="true">↗</span></a></footer>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Como usar · AdMute</title>
+  <style>
+    :root { color-scheme: dark; font-family: "Segoe UI", system-ui, sans-serif; color: #eaf0f3; background: #10171e; }
+    * { box-sizing: border-box; } body { max-width: 780px; margin: 0 auto; padding: 64px 28px; line-height: 1.75; }
+    header { display: flex; align-items: center; gap: 15px; margin-bottom: 52px; } header strong { font-size: 27px; letter-spacing: -1px; }
+    header span { margin-left: auto; font-size: 12px; color: #91a5b3; } h1 { font-size: 42px; line-height: 1.15; letter-spacing: -1.5px; max-width: 570px; margin-bottom: 20px; }
+    h2 { margin-top: 38px; font-size: 21px; font-weight: 550; } p, li { color: #b4c4cf; } .lead { font-size: 18px; }
+    ol { padding-left: 23px; } li { padding: 5px 0 5px 7px; } code { color: #b4f5d4; background: #23343b; border-radius: 4px; padding: 2px 6px; font-size: .9em; }
+    .note { border-left: 3px solid #b4f5d4; background: #19272e; padding: 16px 22px; border-radius: 0 10px 10px 0; margin-top: 28px; }
+    strong { color: #eef6fa; } a { color: #b4f5d4; } footer { margin-top: 52px; padding-top: 22px; border-top: 1px solid #30404b; font-size: 12px; color: #8ba0af; }
+  </style>
+</head>
+<body>
+  <header><img src="icons/icon48.png" width="42" height="42" alt=""><strong>AdMute</strong><span>PARA PARAMOUNT+</span></header>
+  <h1>O intervalo continua.<br>O barulho, não precisa.</h1>
+  <p class="lead">O AdMute identifica sinais de publicidade no player, silencia o vídeo durante o intervalo e restaura o estado anterior do áudio.</p>
+  <h2>Instalar direto no Chrome</h2>
+  <ol>
+    <li>Se recebeu um arquivo ZIP, extraia a pasta para um local permanente.</li>
+    <li>Digite <code>chrome://extensions</code> na barra de endereços do Chrome.</li>
+    <li>Ative o <strong>Modo do desenvolvedor</strong>, no canto superior direito.</li>
+    <li>Clique em <strong>Carregar sem compactação</strong> e selecione a pasta que contém <code>manifest.json</code>.</li>
+    <li>Fixe o AdMute pelo menu de extensões e <strong>atualize a página do Paramount+</strong>.</li>
+  </ol>
+  <p>Não é necessário usar a loja, instalar Node.js ou executar comandos para usar a extensão. Mantenha a pasta no mesmo lugar depois da instalação.</p>
+  <h2>Durante a reprodução</h2>
+  <p>Na versão <strong>1.0.2</strong>, a imagem do gato aparece sobre o vídeo durante o anúncio, mantendo sua proporção, e desaparece quando o intervalo termina. O anúncio continua rodando por baixo. A cobertura acompanha a área do vídeo e a tela cheia, sem capturar seus cliques.</p>
+  <p>Deixe <strong>AdMute ativado</strong>. O popup mostra a situação do player e o ícone recebe a indicação <strong>MUDO</strong> quando a extensão silencia um anúncio. O áudio volta após o indicador desaparecer, com uma tolerância de cerca de 1,2 segundo para transições entre anúncios.</p>
+  <p><strong>Ouvir este intervalo</strong> libera o áudio e remove a imagem até o próximo intervalo. Se você ou o player desativar o mute durante um anúncio, o AdMute também cede o controle. O volume numérico nunca é alterado. Ao terminar, um vídeo que estava com som volta com som; um vídeo que já estava mudo continua mudo.</p>
+  <p>A imagem fica no arquivo <code>ad-break.png</code> na pasta da extensão. Para trocá-la, substitua esse PNG e recarregue o AdMute e o Paramount+. O modo <strong>Somente observar</strong> mantém o vídeo visível. A cobertura não aparece em Picture-in-Picture ou transmissão para TV.</p>
+  <h2>Conferir a detecção</h2>
+  <p><strong>Pausa da live · UFC:</strong> abra essa seção no popup e deixe <strong>Retomar do ponto pausado</strong> ligado. Pause pelo player ou por <strong>Pausar e salvar</strong>. Para voltar, use play ou <strong>Continuar do ponto</strong>. O AdMute tenta corrigir saltos para o início ou para o momento atual nos primeiros 3 segundos da retomada.</p>
+  <p>Esse recurso atua somente em transmissões identificadas como ao vivo, fora dos anúncios. Filmes e séries ficam fora do controle. O popup mostra a posição salva e o trecho ainda disponível no player. Se o ponto expirou ou o player não permite voltar, a extensão informa a limitação e pausa a reprodução; <strong>Liberar ponto salvo</strong> deixa você continuar de onde o site permitir.</p>
+  <p>A extensão não cria um DVR. Para assistir com amigos, combinem o ponto visual e o play manualmente; não há sincronização automática entre computadores. O horário exibido é a posição da mídia, não o cronômetro da luta. O ponto salvo se perde ao recarregar a página ou trocar de conteúdo. A proteção da live precisa ser validada na sua transmissão do UFC.</p>
+  <p>Ative <strong>Somente observar</strong> para acompanhar os sinais sem alterar o áudio. Em <strong>Diagnóstico e ajustes</strong>, confira o indicador identificado ou copie um relatório para ajudar a investigar falhas.</p>
+  <p>O <strong>indicador personalizado</strong> é um ajuste avançado: aceita um seletor CSS de um elemento do player que fica visível somente nos anúncios. Um contêiner sempre visível não serve. Deixe o campo vazio para usar a detecção automática.</p>
+  <div class="note"><strong>Se não detectar um anúncio:</strong> abra o diagnóstico enquanto ele aparece e copie o relatório. A versão 1.0.1 corrige o reconhecimento do indicador com contador circular a partir do HTML fornecido pelo usuário. A interface do Paramount+ pode variar; ainda é necessário confirmar o funcionamento na sua sessão.</div>
+  <h2>Privacidade e compatibilidade</h2>
+  <p>O processamento acontece no navegador. A extensão não envia dados a servidores, não lê cookies nem credenciais e não bloqueia requisições. O anúncio continua rodando normalmente. O relatório inclui configurações, estados e pequenos textos de indicadores; revise-o antes de compartilhar.</p>
+  <p>Para avaliar o AdMute, desative outros bloqueadores no Paramount+ e confirme que o vídeo funciona normalmente. O mute do vídeo pode ser observado pelo site; não há promessa de invisibilidade ou de ausência de erros da plataforma.</p>
+  <p>O foco é o site <strong>paramountplus.com no Chrome para computador</strong>. Não há suporte a Paramount+ dentro do Prime Video, aplicativo nativo, Chromecast ou player dentro de iframe de outro domínio. Indicadores desenhados apenas dentro da imagem do vídeo e shadow DOM fechado não ficam disponíveis para esta detecção.</p>
+  <h2>Atualizar ou remover</h2>
+  <p>Ao substituir os arquivos na mesma pasta de instalação, clique em <strong>Recarregar</strong> no cartão da extensão em <code>chrome://extensions</code>, confirme a versão <strong>1.1.0</strong> e atualize o Paramount+. Suas configurações são mantidas. Para a detecção automática, deixe <strong>Indicador personalizado</strong> vazio e <strong>Somente observar</strong> desligado.</p>
+  <p>Para remover, pause o AdMute e clique em <strong>Remover</strong> no mesmo cartão. Se necessário, atualize a página para reiniciar o player.</p>
+  <footer>AdMute 1.1.0 · Projeto independente, sem vínculo com o Paramount+.</footer>
+</body>
+</html>
